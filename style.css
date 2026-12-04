@@ -1,0 +1,287 @@
+/* =====================================================
+   JUNTA CENTRAL ELECTORAL - ESTILOS OFICIALES Y CENTRADOS
+===================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Barra superior decorativa negra */
+.top-bar-black {
+    background-color: #111111;
+    height: 15px;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* =====================================================
+   CONTENEDOR MAESTRO (Controla el ancho y los márgenes blancos)
+===================================================== */
+.page-wrapper {
+    width: 100%;
+    max-width: 960px; /* Ancho idéntico al portal oficial de la JCE */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+    flex: 1 0 auto;
+}
+
+/* =====================================================
+   ENCABEZADO (Logo izquierda, Accesibilidad derecha)
+===================================================== */
+.jce-header {
+    padding-top: 25px;
+    margin-bottom: 25px;
+}
+
+.header-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo-container {
+    max-width: 80%;
+}
+
+.jce-logo {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* Botón de accesibilidad fijo en la esquina superior derecha */
+.accessibility-badge {
+    background-color: #8B6508;
+    color: #ffffff;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Pestañas de navegación de la JCE */
+.menu-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 2px solid #dee2e6;
+    margin-top: 15px;
+    padding-bottom: 8px;
+}
+
+.menu-tabs .nav-link {
+    font-weight: bold;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: 6px 0;
+}
+
+.menu-tabs .nav-link.active-tab,
+.menu-tabs .nav-link:hover {
+    color: #0d6efd !important;
+    border-bottom: 3px solid #0d6efd;
+    background-color: transparent;
+}
+
+/* Títulos de sección */
+.section-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #212529;
+    margin-bottom: 8px;
+}
+
+.section-divider {
+    border-top: 1px solid #cccccc;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* =====================================================
+   FOTOGRAFÍA DEL CIUDADANO
+===================================================== */
+.citizen-photo-box {
+    width: 150px;
+    height: 180px;
+    border: 1px solid #ced4da;
+    background-color: #f8f9fa;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.citizen-photo-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =====================================================
+   TABLA OFICIAL CON SOMBRA Y COLUMNAS JCE
+===================================================== */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra elegante solicitada */
+    border-radius: 4px;
+    background-color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.official-table {
+    width: 100%;
+    border: 1px solid #dee2e6 !important;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    margin-bottom: 0;
+}
+
+.official-table td {
+    padding: 8px 14px !important;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #333333;
+    border: 1px solid #dee2e6 !important;
+    vertical-align: middle;
+}
+/* Celdas de la tabla */
+.official-table > tbody > tr > td {
+    padding: 5px 7px !important;
+    font-size: 0.68rem;
+    line-height: 1.25;
+    color: #333333;
+    border: none !important;
+    border-bottom: 1px solid #d9e0e6 !important;
+    vertical-align: middle;
+}
+/* Filas blancas y grises alternadas */
+.official-table > tbody > tr:nth-child(odd) > td {
+    background-color: #ffffff !important;
+}
+
+.official-table > tbody > tr:nth-child(even) > td {
+    background-color: #f0f0f0 !important;
+}
+
+/* Primera columna: nombres de los campos */
+.official-table > tbody > tr > td:first-child {
+    width: 15%;
+    font-weight: bold;
+    color: #333333;
+    white-space: nowrap;
+}
+
+/* Segunda columna: información del ciudadano */
+.official-table > tbody > tr > td:last-child {
+    font-weight: normal;
+    color: #222222;
+}
+
+/* Eliminar sombras del contenedor */
+#seccionBusqueda .table-responsive {
+    box-shadow: none !important;
+    border-radius: 0;
+    overflow-x: auto;
+}
+
+/* =====================================================
+   AVISO LEGAL
+===================================================== */
+.legal-notice-box {
+    background-color: #cfe2ff !important;
+    border-color: #b6d4fe !important;
+    color: #084298 !important;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.2px;
+    line-height: 1.4;
+    padding: 12px 16px;
+    box-shadow: 0 2px 6px rgba(13, 110, 253, 0.1);
+}
+
+/* =====================================================
+   PIE DE PÁGINA OSCURO CENTRADO
+===================================================== */
+.footer-jce {
+    background-color: #1a1a1a;
+    width: 100%;
+    margin-top: auto;
+}
+
+.footer-inner-wrapper {
+    width: 100%;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* =====================================================
+   RESPONSIVE MÓVIL
+===================================================== */
+@media (max-width: 576px) {
+    .page-wrapper,
+    .footer-inner-wrapper {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .jce-logo {
+        max-width: 250px;
+    }
+
+    .accessibility-badge {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 1rem;
+    }
+
+    .official-table td {
+        font-size: 0.75rem;
+        padding: 6px 8px !important;
+    }
+
+    .footer-inner-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+}

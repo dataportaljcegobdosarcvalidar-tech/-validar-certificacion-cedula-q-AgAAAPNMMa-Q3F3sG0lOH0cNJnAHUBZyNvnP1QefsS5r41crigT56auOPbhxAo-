@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta certificación cédula - Junta Central Electoral</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barra superior negra decorativa -->
+    <div class="top-bar-black"></div>
+
+    <!-- Contenedor Maestro Estricto (Centrado y con márgenes blancos) -->
+    <div class="page-wrapper">
+        
+        <!-- Encabezado Oficial -->
+        <header class="jce-header">
+            <div class="header-top-row">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Junta Central Electoral - Garantía de Identidad y Democracia" class="jce-logo">
+                </div>
+                <!-- Widget de accesibilidad posicionado exactamente a la derecha -->
+                <div class="accessibility-badge">
+                    <i class="fa-solid fa-universal-access"></i>
+                </div>
+            </div>
+
+            <!-- Menú de pestañas superior -->
+            <nav class="menu-tabs">
+                <a class="nav-link text-dark px-0 me-4" href="#">Consultar actas</a>
+                <a class="nav-link text-dark px-0 active-tab" href="#">Consultar certificación cédula</a>
+            </nav>
+        </header>
+
+        <!-- VISTA 1: Formulario con estilo de tabla idéntico -->
+        <section id="seccionBusqueda">
+            <h2 class="section-title">Consulta certificación cédula</h2>
+            <hr class="section-divider">
+
+            <form id="formValidar">
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered align-middle official-table">
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold bg-light text-secondary w-25">Número de Cédula:</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <input type="text" class="form-control border-0 bg-transparent shadow-none p-0" id="txtCedula" placeholder="000-0000000-0" maxlength="13" autocomplete="off" required>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Botón de consulta -->
+                <div class="mb-5">
+                    <button type="submit" id="btnValidar" class="btn btn-primary px-4 py-2 fw-semibold">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i> Consultar
+                    </button>
+                </div>
+            </form>
+
+            <div id="errorContainer" class="alert alert-danger d-none mt-3 py-2 small" role="alert">
+                Cédula no encontrada o formato incorrecto.
+            </div>
+        </section>
+
+        <!-- VISTA 2: Resultado Oficial en Tabla con Sombra -->
+        <section id="seccionResultado" class="d-none">
+            <h2 class="section-title">Consulta certificación cédula</h2>
+            <hr class="section-divider">
+
+            <!-- Contenedor de la foto del ciudadano -->
+            <div class="mb-4">
+                <div class="citizen-photo-box">
+                    <img id="imgCedulado" src="foto.png" alt="Foto Cédula">
+                </div>
+            </div>
+
+            <!-- Tabla de Datos Oficial -->
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered align-middle official-table">
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Solicitud:</td>
+                            <td id="lblSolicitud">2026-861-0000095</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Tipo de Solicitud:</td>
+                            <td id="lblTipoSolicitud">Trámites Institucionales</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Fecha de Solicitud:</td>
+                            <td id="lblFechaSolicitud">10/05/2026 11 :56:31 a. m..</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Categoría:</td>
+                            <td id="lblCategoria">Mayor de Edad</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Cédula:</td>
+                            <td id="lblCedulaNum">402-4149119-6</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Nombres:</td>
+                            <td id="lblNombres">Sandra</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Apellidos:</td>
+                            <td id="lblApellidos">José Joseph</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Estado Civil en Cédula:</td>
+                            <td id="lblEstadoCivil">Soltera</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Número de Evento:</td>
+                            <td id="lblNumEvento">900-01-2012-01-07009909</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Lugar de Nacimiento:</td>
+                            <td id="lblLugarNac">San Rafael Del Yuma</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Nacionalidad:</td>
+                            <td id="lblNacionalidad">REPUBLICA DOMINICANA</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Fecha de Nacimiento:</td>
+                            <td id="lblFechaNac">07/01/2002</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Cédula Anterior:</td>
+                            <td id="lblCedulaAnt"></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Sexo:</td>
+                            <td id="lblSexo">Femenina</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Tipo de Sangre:</td>
+                            <td id="lblSangre">A+</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Ocupación:</td>
+                            <td id="lblOcupacion">ESTUDIANTE</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Colegio Electoral:</td>
+                            <td id="lblColegio">Centro cultural Boca Chica</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Dirección Colegio Electoral:</td>
+                            <td id="lblDirColegio">Calle Sánchez No. 4 Boca Chica</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Municipio:</td>
+                            <td id="lblMunicipio">BOCA CHICA</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Sector:</td>
+                            <td id="lblSector"> ANDRÉS /BOCA CHICA CENTRO</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Ciudad:</td>
+                            <td id="lblCiudad">SANTO DOMINGO,</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Calle:</td>
+                            <td id="lblCalle">Prolongación Caracoles</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Casa:</td>
+                            <td id="lblCasa">84</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Piso:</td>
+                            <td id="lblPiso">2do Nivel</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Edificio:</td>
+                            <td id="lblEdificio">Carlos 2do,</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold bg-light text-secondary">Apartamento:</td>
+                            <td id="lblApartamento">4</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Aviso Legal Celeste -->
+            <div class="alert alert-info text-center py-3 mb-4 legal-notice-box" role="alert">
+                ESTA CERTIFICACION SE EMITE PARA ACREDITAR LA IDENTIDAD DE SU PORTADOR, TENIENDO VALIDEZ HASTA QUE LA JUNTA CENTRAL ELECTORAL FINALICE EL PROCESO DE LA NUEVA CÉDULA EN MARZO DE 2027.
+            </div>
+
+            <!-- Botón Volver a consultar -->
+            <div class="d-grid mb-5">
+                <button type="button" id="btnVolver" class="btn btn-primary py-2 fw-semibold">Volver a consultar</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Pie de página Oficial JCE (Ancho completo negro, contenido interior centrado) -->
+    <footer class="footer-jce text-white py-4 mt-auto">
+        <div class="footer-inner-wrapper">
+            <div class="mb-2 mb-md-0">
+                <img src="https://www.positivessl.com/images/seals/positivessl_trust_seal_lg_222x54.png" alt="Secured by PositiveSSL" height="35">
+            </div>
+            <div class="mb-2 mb-md-0 text-center">
+                <a href="#" class="text-white text-decoration-none me-3 small">Términos de Uso</a>
+                <a href="#" class="text-white text-decoration-none small">Declaración de Privacidad</a>
+            </div>
+            <div class="small text-muted">
+                Derechos Reservados &copy; 2026 JCE
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Script personalizado -->
+    <script src="script.js"></script>
+</body>
+</html>
